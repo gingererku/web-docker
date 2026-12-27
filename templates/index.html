@@ -16,14 +16,15 @@
       
     <h1>ASCII Art Web Generator</h1>
         
+    {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+
     <form action="/ascii-art" method="POST">
          <label for="text">Input Text:</label>
-        <textarea id="text" name="text" placeholder="Type something here...">{{.Text}}</textarea>
+        <textarea id="text" name="text" placeholder="Type something here..." required>{{.Text}}</textarea>
         
-        {{/* template "ghost_template" */}}
-        <div class="banner-select">
+                <div class="banner-select">
             <p>Select Banner:</p>
-           <input type="radio" id="standard" name="banner" value="standard" {{if eq .Banner "standard"}}checked{{end}} checked >
+           <input type="radio" id="standard" name="banner" value="standard" {{if or (eq .Banner "standard") (eq .Banner "")}}checked{{end}}>
            <label for="standard">Standard</label>
 
             <input type="radio" id="shadow" name="banner" value="shadow" {{if eq .Banner "shadow"}}checked{{end}}>

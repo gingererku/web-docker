@@ -26,7 +26,7 @@ func generateASCII(text string, banner []string) (string, bool) {
 						return "", false
 					}
 					pos := (int(ch) - 32) * 9
-					if pos+i < len(banner) {
+					if pos+i+1 < len(banner) {
 						sb.WriteString(banner[pos+i+1])
 					}
 				}

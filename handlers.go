@@ -6,12 +6,11 @@ import (
 
 func homeHandler(w http.ResponseWriter, r *http.Request) { //get
 	if r.URL.Path != "/" {
-		http.Error(w, "404 Not Found", http.StatusNotFound)
-		//w.Write([]byte("Nada"))
+		renderError(w, http.StatusNotFound, PageData{}, "404: Page not found.")
 		return
 	}
 	if r.Method != http.MethodGet {
-		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
+		renderError(w, http.StatusMethodNotAllowed, PageData{}, "405: Method not allowed.")
 		return
 	}
 
@@ -20,12 +19,12 @@ func homeHandler(w http.ResponseWriter, r *http.Request) { //get
 
 func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "405 Method Not Allowed ", http.StatusMethodNotAllowed)
+		renderError(w, http.StatusMethodNotAllowed, PageData{}, "405: Use the form to generate ASCII art.")
 		return
 	}
 	err := r.ParseForm()
 	if err != nil {
-		http.Error(w, "400 Bad Request", http.StatusBadRequest)
+		renderError(w, http.StatusBadRequest, PageData{}, "400: The request could not be read.")
 		return
 	}
 
@@ -33,19 +32,19 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	bannerName := r.FormValue("banner")
 
 	if text == "" {
-		http.Error(w, "400 Bad Request", http.StatusBadRequest)
+		renderError(w, http.StatusBadRequest, PageData{Text: text, Banner: bannerName}, "400: Please type some text first.")
 		return
 	}
 
 	banner, exists := banners[bannerName]
 	if !exists {
-		http.Error(w, "404 Banner Not Found", http.StatusNotFound)
+		renderError(w, http.StatusNotFound, PageData{Text: text}, "404: Banner not found.")
 		return
 	}
 
 	asciiResult, valid := generateASCII(text, banner)
 	if !valid {
-		http.Error(w, "400 Bad Request: Only standard ASCII characters (32-126) are allowed", http.StatusBadRequest)
+		renderError(w, http.StatusBadRequest, PageData{Text: text, Banner: bannerName}, "400: Only English letters, numbers and symbols are allowed.")
 		return
 	}
 
