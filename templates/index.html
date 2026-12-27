@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>ASCII Art Generator</title>
+    <link rel="icon" href="https://images.pexels.com/photos/414612/pexels-photo-414612.jpeg">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    
+    <div class="nav-container">
+        <a href="/about" class="about-btn">About & User Guide</a>
+    </div>
+      
+    <h1>ASCII Art Web Generator</h1>
+        
+    <form action="/ascii-art" method="POST">
+         <label for="text">Input Text:</label>
+        <textarea id="text" name="text" placeholder="Type something here...">{{.Text}}</textarea>
+        
+        {{/* template "ghost_template" */}}
+        <div class="banner-select">
+            <p>Select Banner:</p>
+           <input type="radio" id="standard" name="banner" value="standard" {{if eq .Banner "standard"}}checked{{end}} checked >
+           <label for="standard">Standard</label>
+
+            <input type="radio" id="shadow" name="banner" value="shadow" {{if eq .Banner "shadow"}}checked{{end}}>
+            <label for="shadow">Shadow</label>
+
+            <input type="radio" id="thinkertoy" name="banner" value="thinkertoy" {{if eq .Banner "thinkertoy"}}checked{{end}} >
+            <label for="thinkertoy">Thinkertoy</label>
+        </div>
+        
+
+
+        <button type="submit">Generate ASCII Art</button>
+    </form>
+
+    {{if .Result}}
+    <h2>Result:</h2>
+    <pre>{{.Result}}</pre>
+    {{end}}
+
+</body>
+</html>
